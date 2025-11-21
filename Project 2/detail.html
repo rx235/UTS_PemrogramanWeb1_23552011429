@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Informasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-yellow-600 p-6">
+
+  <!-- NAVBAR -->
+  <nav class="w-full bg-white/90 dark:bg-gray-900 shadow-xl rounded-xl p-4 mb-6 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="https://cdn-icons-png.flaticon.com/512/2621/2621199.png" class="w-10 h-10" />
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Detail Informasi</h1>
+    </div>
+    <a href="dashboard.html" class="text-sm text-blue-600 font-semibold hover:underline">Kembali</a>
+  </nav>
+
+  <div id="content" class="max-w-5xl mx-auto bg-white/90 dark:bg-gray-800 rounded-xl shadow-lg p-6">
+    <p class="text-gray-700 dark:text-gray-300 text-center">Memuat...</p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    fetch(`http://localhost:3000/details/${id}`)
+      .then(res => res.json())
+      .then(item => {
+        document.getElementById("content").innerHTML = `
+        <div class="flex flex-col md:flex-row gap-8">
+
+          <div class="md:w-1/2">
+            <img src="${item.img}" class="rounded-xl w-full shadow-xl border border-yellow-300/40">
+          </div>
+
+          <div class="md:w-1/2">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">${item.title}</h2>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">${item.desc}</p>
+          </div>
+
+        </div>`;
+      })
+      .catch(() => {
+        document.getElementById("content").innerHTML = `
+          <p class="text-red-500 text-center font-semibold">Data tidak ditemukan.</p>
+        `;
+      });
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-white/80 mt-10 py-4">
+    © Copyright by 23552011436_RENDRA HAIRUL ASSYFA_TIF RP 23 CNS A
+  </footer>
+
+</body>
+</html>

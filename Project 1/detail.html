@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Informasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-yellow-600 p-6">
+
+  <!-- NAVBAR -->
+  <nav class="w-full bg-white/90 dark:bg-gray-900 shadow-xl rounded-xl p-4 mb-6 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="https://cdn-icons-png.flaticon.com/512/2621/2621199.png" class="w-10 h-10" />
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Detail Informasi</h1>
+    </div>
+    <a href="dashboard.html" class="text-sm text-blue-600 font-semibold hover:underline">Kembali</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div id="content" class="max-w-5xl mx-auto bg-white/90 dark:bg-gray-800 rounded-xl shadow-lg p-6">
+    <p class="text-gray-700 dark:text-gray-300 text-center">Memuat...</p>
+  </div>
+
+  <script>
+    const data = {
+      1: {
+        title: "Pencapaian dan Peringkat ESG",
+        img: "https://images.bisnis.com/thumb/posts/2025/10/27/1923691/gebang_psc_block.__pt_energi_mega_persada_tbk_1742970767.jpg?w=1440&h=740&auto=format&compress=high",
+        desc: `PT Abadi Energi Sejahtera berhasil meraih berbagai penghargaan nasional dan internasional atas praktik operasional yang berkelanjutan. Dengan menerapkan standar lingkungan, sosial, dan tata kelola (ESG), perusahaan ini berhasil mencetak prestasi yang memperkuat posisinya sebagai pemimpin industri energi hijau di Indonesia.`
+      },
+      2: {
+        title: "Komitmen Keberlanjutan",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPqR7ELcRtx9HWjKzD3bUQcbXUli2AYz0LUg&s",
+        desc: `Perusahaan terus berinvestasi pada proyek-proyek energi terbarukan dan menjaga transparansi dalam operasional. Selain itu, perusahaan aktif mengedukasi masyarakat tentang energi hijau dan mendorong penggunaan energi bersih di seluruh Indonesia.`
+      },
+      3: {
+        title: "Laporan dan Publikasi",
+        img: "https://lh4.googleusercontent.com/uTTwh2LbdHeA285q5Q-TJIiP5J3o_Ij7sR6mB_5gQdiG8BsGcjBO907DvNLmMyCZQlbQKssPUlGUkIKqo8wTz8YrabUMq1qCGeTAtxcd7xfy55teGiWvbenJ-S3JZCCMWmFaqYaVwrJ0qcL1l3-9fMs",
+        desc: `Setiap tahun, PT Nusantara Energi Lestari merilis laporan keberlanjutan sebagai bentuk tanggung jawab dan transparansi. Laporan ini mencakup data lingkungan, penggunaan energi, dampak sosial, serta roadmap perusahaan menuju net zero emission 2045.`
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const content = document.getElementById("content");
+
+    if (data[id]) {
+      content.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-start gap-8">
+
+          <!-- Gambar -->
+          <div class="md:w-1/2">
+            <img src="${data[id].img}" class="rounded-xl w-full shadow-xl border border-yellow-300/40">
+          </div>
+
+          <!-- Text -->
+          <div class="md:w-1/2">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+              ${data[id].title}
+            </h2>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+              ${data[id].desc}
+            </p>
+          </div>
+
+        </div>
+      `;
+    } else {
+      content.innerHTML = `
+        <p class="text-red-500 text-center font-semibold">Data tidak ditemukan.</p>
+      `;
+    }
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-white/80 mt-10 py-4">
+    © Copyright by 23552011436_RENDRA HAIRUL ASSYFA_TIF RP 23 CNS A
+  </footer>
+
+</body>
+</html>
